@@ -1,21 +1,18 @@
-import { NextResponse } from 'next/server';
-import { laravelAdmin, isAdmin, unauthorized } from '@/lib/laravel';
+import { cookies } from "next/headers";
+import { createAnalyticsHandler } from "@/lib/server/analytics-service";
+import { createAdminGuard } from "@/lib/server/admin-guard";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
+
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
+const isAdmin = createAdminGuard({
+  jwtSecret: process.env.JWT_SECRET || "",
+  getToken: async () => (await cookies()).get("admin_token")?.value,
+});
 
 export async function GET(request) {
-  if (!(await isAdmin())) return unauthorized();
-
-  const { searchParams } = new URL(request.url);
-  const qs = new URLSearchParams();
-  const month = searchParams.get('month');
-  const year = searchParams.get('year');
-  if (month) qs.set('month', month);
-  if (year) qs.set('year', year);
-
-  const res = await laravelAdmin(`/admin/analytics/stats${qs.toString() ? `?${qs}` : ''}`);
-  if (!res.ok) {
-    return NextResponse.json({ error: 'Failed to load analytics' }, { status: res.status || 503 });
-  }
-  return NextResponse.json(res.data);
+  const admin = await isAdmin();
+  const handler = createAnalyticsHandler(db);
+  return handler(request, { type: "stats", admin });
 }

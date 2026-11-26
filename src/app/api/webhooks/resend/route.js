@@ -1,45 +1,45 @@
-import { NextResponse } from 'next/server';
-import { laravelAdmin } from '@/lib/laravel';
+import { NextResponse } from "next/server";
+import { createDbPool } from "@/lib/server/db";
+import { insertRecord } from "@/lib/server/sql-utils";
+
+export const dynamic = "force-dynamic";
+
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
 
 export async function POST(request) {
   try {
     const body = await request.json();
 
-    // Verify it's an incoming email webhook from Resend
-    if (body.type !== 'email.received') {
-      return NextResponse.json({ error: 'Ignored: Not an email.received event' }, { status: 400 });
+    if (body?.type !== "email.received") {
+      return NextResponse.json({ error: "Ignored: Not an email.received event" }, { status: 400 });
     }
 
-    const { from, subject, text, html } = body.data;
+    const { from, subject, text, html } = body.data || {};
 
-    // Parse the sender's name and email
-    // "from" usually looks like: "John Doe <john@example.com>" or just "john@example.com"
-    let name = 'Unknown Sender';
-    let email = from;
-
-    const match = from.match(/(.*)<(.*)>/);
+    let name = "Unknown Sender";
+    let email = from || "";
+    const match = String(from || "").match(/(.*)<(.*)>/);
     if (match) {
-      name = match[1].trim().replace(/^"|"$/g, '') || 'Unknown Sender';
+      name = match[1].trim().replace(/^"|"$/g, "") || "Unknown Sender";
       email = match[2].trim();
     }
 
-    // Prepare the message text (use plain text if available, fallback to html)
-    const messageBody = text || html || '[No content]';
-    const fullMessage = `SUBJECT: ${subject || 'No Subject'}\n\n${messageBody}`;
+    const messageBody = text || html || "[No content]";
+    const fullMessage = `SUBJECT: ${subject || "No Subject"}\n\n${messageBody}`;
 
-    const saved = await laravelAdmin('/admin/messages', {
-      method: 'POST',
-      body: { name, email, message: fullMessage },
-    });
-
-    if (!saved.ok) {
-      console.error('Webhook message insert error:', saved.data);
-      return NextResponse.json({ error: 'Database insert failed' }, { status: 500 });
+    if (db) {
+      await insertRecord((sql, values) => db.execute(sql, values), "contact_messages", {
+        name,
+        email,
+        message: fullMessage,
+        ip: "",
+        read: false,
+      });
     }
 
     return NextResponse.json({ success: true });
   } catch (err) {
-    console.error('Webhook processing error:', err);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    console.error("Webhook processing error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

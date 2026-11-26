@@ -1,34 +1,33 @@
-import { NextResponse } from 'next/server';
-import { laravelAdmin, isAdmin, unauthorized } from '@/lib/laravel';
+import { cookies } from "next/headers";
+import { createContentHandler } from "@/lib/server/content-service";
+import { createAdminGuard } from "@/lib/server/admin-guard";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
+
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
+const isAdmin = createAdminGuard({
+  jwtSecret: process.env.JWT_SECRET || "",
+  getToken: async () => (await cookies()).get("admin_token")?.value,
+});
 
 export async function GET(request, { params }) {
   const { id } = await params;
-  const res = await laravelAdmin(`/works/${id}`);
-  if (!res.ok) return NextResponse.json({ error: 'Not found' }, { status: res.status || 404 });
-  return NextResponse.json(res.data?.data ?? res.data);
+  const admin = await isAdmin();
+  const handler = createContentHandler(db);
+  return handler(request, { resource: "works", id, admin, includeImages: true });
 }
 
 export async function PATCH(request, { params }) {
-  if (!(await isAdmin())) return unauthorized();
   const { id } = await params;
-  const body = await request.json();
-  const res = await laravelAdmin(`/admin/works/${id}`, { method: 'PATCH', body });
-  if (!res.ok) {
-    const message = res.data?.message || 'Failed to update work';
-    return NextResponse.json({ error: message, errors: res.data?.errors }, { status: res.status || 500 });
-  }
-  return NextResponse.json(res.data?.data ?? res.data);
+  const admin = await isAdmin();
+  const handler = createContentHandler(db);
+  return handler(request, { resource: "works", id, admin });
 }
 
 export async function DELETE(request, { params }) {
-  if (!(await isAdmin())) return unauthorized();
   const { id } = await params;
-  const res = await laravelAdmin(`/admin/works/${id}`, { method: 'DELETE' });
-  if (!res.ok) {
-    const message = res.data?.message || 'Failed to delete work';
-    return NextResponse.json({ error: message }, { status: res.status || 500 });
-  }
-  return NextResponse.json({ success: true });
+  const admin = await isAdmin();
+  const handler = createContentHandler(db);
+  return handler(request, { resource: "works", id, admin });
 }

@@ -66,7 +66,7 @@ export default function NewsletterPopup() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-[#09090F] border border-white/10 rounded-3xl p-8 shadow-2xl animate-fade-in-up">
+      <div className="relative w-full max-w-md bg-[#080808] border border-white/10 rounded-3xl p-8 shadow-2xl animate-fade-in-up">
         <button 
           onClick={closePopup}
           className="absolute top-6 right-6 text-white/40 hover:text-white transition-colors"

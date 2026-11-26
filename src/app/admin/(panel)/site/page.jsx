@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 const inputClass =
-  'w-full bg-[#09090F] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:border-[var(--primary)] focus:outline-none transition-colors';
+  'w-full bg-[#080808] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:border-[var(--primary)] focus:outline-none transition-colors';
 const labelClass = 'text-[10px] text-white/40 tracking-[0.25em] uppercase mb-1.5 block';
 
 const PALETTE_FIELDS = [
@@ -175,7 +175,7 @@ export default function SiteSettingsAdmin() {
       ) : (
         <>
           {tab === 'general' && (
-            <form onSubmit={saveGeneral} className="bg-[#15121F] border border-white/5 rounded-2xl p-5 space-y-5">
+            <form onSubmit={saveGeneral} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5 space-y-5">
               <div className="flex items-center justify-between rounded-xl border border-white/5 px-4 py-3">
                 <div>
                   <p className="text-sm text-white/80">Coming Soon Mode</p>
@@ -210,7 +210,7 @@ export default function SiteSettingsAdmin() {
           )}
 
           {tab === 'seo' && (
-            <form onSubmit={saveSeo} className="bg-[#15121F] border border-white/5 rounded-2xl p-5 space-y-4">
+            <form onSubmit={saveSeo} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5 space-y-4">
               <div><label className={labelClass}>Meta Title</label><input className={inputClass} value={meta.title} onChange={(e) => setMeta({ ...meta, title: e.target.value })} /></div>
               <div><label className={labelClass}>Title Template</label><input className={inputClass} value={meta.template} onChange={(e) => setMeta({ ...meta, template: e.target.value })} placeholder="%s — Mohammed Waleed | Full Stack Developer" /></div>
               <div><label className={labelClass}>Site Name</label><input className={inputClass} value={meta.site_name} onChange={(e) => setMeta({ ...meta, site_name: e.target.value })} /></div>
@@ -224,7 +224,7 @@ export default function SiteSettingsAdmin() {
           )}
 
           {tab === 'theme' && (
-            <form onSubmit={saveTheme} className="bg-[#15121F] border border-white/5 rounded-2xl p-5 space-y-4">
+            <form onSubmit={saveTheme} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5 space-y-4">
               <p className="text-xs text-white/35">Colors are applied site-wide on the next page load (cached up to 5 minutes).</p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {PALETTE_FIELDS.map((field) => (

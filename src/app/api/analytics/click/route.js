@@ -1,20 +1,11 @@
-import { NextResponse } from 'next/server';
-import { laravel } from '@/lib/laravel';
+import { createAnalyticsHandler } from "@/lib/server/analytics-service";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
+
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
 
 export async function POST(request) {
-  try {
-    const { label, url, page } = await request.json();
-    if (!label) return NextResponse.json({ error: 'label required' }, { status: 400 });
-
-    await laravel('/clicks', {
-      method: 'POST',
-      body: { label, url: url || '', page: page || '' },
-    });
-
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: 'Failed' }, { status: 500 });
-  }
+  const handler = createAnalyticsHandler(db);
+  return handler(request, { type: "click" });
 }

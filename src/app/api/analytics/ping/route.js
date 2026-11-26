@@ -1,20 +1,11 @@
-import { NextResponse } from 'next/server';
-import { laravel } from '@/lib/laravel';
+import { createAnalyticsHandler } from "@/lib/server/analytics-service";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-export async function POST(req) {
-  try {
-    const { sessionId, page } = await req.json();
-    if (!sessionId) return NextResponse.json({ success: false }, { status: 400 });
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
 
-    const res = await laravel('/sessions/ping', {
-      method: 'POST',
-      body: { sessionId, page: page || '/' },
-    });
-
-    return NextResponse.json({ success: res.ok });
-  } catch {
-    return NextResponse.json({ success: false }, { status: 500 });
-  }
+export async function POST(request) {
+  const handler = createAnalyticsHandler(db);
+  return handler(request, { type: "ping" });
 }

@@ -84,7 +84,7 @@ export default function ContactPage() {
     >
       <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
         <GradientBlinds
-          gradientColors={['#000000', '#8B5CF6', '#15121F']}
+          gradientColors={['#000000', '#FF6B1A', '#0A0A0A']}
           angle={45}
           noise={0.2}
           blindCount={12}
@@ -184,7 +184,7 @@ export default function ContactPage() {
                       <span className="text-white/30 text-xs">›</span>
                     </button>
                     {showCCPicker && (
-                      <div className="absolute z-50 top-full left-0 mt-1 w-56 bg-[#15121F] border border-white/10 rounded-xl overflow-y-auto max-h-56 shadow-2xl custom-scroll">
+                      <div className="absolute z-50 top-full left-0 mt-1 w-56 bg-[#0A0A0A] border border-white/10 rounded-xl overflow-y-auto max-h-56 shadow-2xl custom-scroll">
                         {COUNTRY_LIST.map((c) => (
                           <button
                             key={c.code + c.name}

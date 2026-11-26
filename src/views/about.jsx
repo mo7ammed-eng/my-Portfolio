@@ -51,10 +51,10 @@ export default function AboutPage() {
           priority
         />
         {/* Mobile: heavy bottom dark overlay so text is readable */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090F] via-[#09090F]/80 to-[#09090F]/30 md:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/30 md:hidden" />
         {/* Desktop: side gradient */}
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-[#09090F] via-[#09090F]/90 to-transparent" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#09090F] via-transparent to-[#09090F]/60" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-[#080808] via-[#080808]/90 to-transparent" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/60" />
       </div>
 
       {/* ── MOBILE LAYOUT ── */}

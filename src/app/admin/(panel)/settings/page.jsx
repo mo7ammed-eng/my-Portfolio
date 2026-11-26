@@ -48,7 +48,7 @@ export default function AdminSettings() {
       <h1 className="text-white font-black text-2xl tracking-tight mb-1">Settings</h1>
       <p className="text-white/30 text-sm mb-8">Manage your admin credentials.</p>
 
-      <div className="bg-[#15121F] border border-white/5 rounded-2xl p-6">
+      <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6">
         <h2 className="text-white font-bold text-base mb-1">Change Password</h2>
         <p className="text-white/30 text-xs mb-5">
           After changing, update <code className="text-[var(--primary)] bg-white/5 px-1.5 py-0.5 rounded">ADMIN_PASSWORD</code> in your <code className="text-[var(--primary)] bg-white/5 px-1.5 py-0.5 rounded">.env.local</code> file and redeploy.

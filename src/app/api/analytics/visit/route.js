@@ -1,29 +1,11 @@
-import { NextResponse } from 'next/server';
-import { laravel } from '@/lib/laravel';
+import { createAnalyticsHandler } from "@/lib/server/analytics-service";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
+
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
 
 export async function POST(request) {
-  try {
-    const { page, referrer, source } = await request.json();
-    const headers = {
-      'user-agent': request.headers.get('user-agent') || '',
-      'x-forwarded-for':
-        request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || '',
-      'x-real-ip': request.headers.get('x-real-ip') || '',
-      'x-vercel-ip-country': request.headers.get('x-vercel-ip-country') || '',
-      'x-vercel-ip-city': request.headers.get('x-vercel-ip-city') || '',
-      'cf-ipcountry': request.headers.get('cf-ipcountry') || '',
-    };
-
-    await laravel('/visits', {
-      method: 'POST',
-      body: { page: page || '/', referrer: referrer || '', source: source || '' },
-      headers,
-    });
-
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: 'Failed' }, { status: 500 });
-  }
+  const handler = createAnalyticsHandler(db);
+  return handler(request, { type: "visit" });
 }

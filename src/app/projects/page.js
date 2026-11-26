@@ -19,7 +19,7 @@ export default function Page() {
       <div className="grain-overlay" />
       <Navbar />
       <div className="relative z-10">
-        <Suspense fallback={<div className="min-h-screen bg-[#09090F]" />}>
+        <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
           <ProjectsPage />
         </Suspense>
       </div>

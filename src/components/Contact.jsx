@@ -182,7 +182,7 @@ export default function Contact({ standalone = false }) {
                       <span className="text-white/30 text-xs">›</span>
                     </button>
                     {showCCPicker && (
-                      <div className="absolute z-50 top-full left-0 mt-1 w-56 bg-[#15121F] border border-white/10 rounded-xl overflow-y-auto max-h-56 shadow-2xl custom-scroll">
+                      <div className="absolute z-50 top-full left-0 mt-1 w-56 bg-[#0A0A0A] border border-white/10 rounded-xl overflow-y-auto max-h-56 shadow-2xl custom-scroll">
                         {COUNTRY_LIST.map((c) => (
                           <button
                             key={c.code + c.name}

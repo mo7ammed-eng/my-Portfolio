@@ -1,40 +1,36 @@
-import { NextResponse } from 'next/server';
-import { laravel, laravelAdmin, isAdmin, unauthorized } from '@/lib/laravel';
+import { cookies } from "next/headers";
+import { createSettingsHandler } from "@/lib/server/settings-service";
+import { createAdminGuard } from "@/lib/server/admin-guard";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-const SCOPES = new Set(['site', 'seo', 'theme']);
-
-function resolveScope(request) {
-  const scope = new URL(request.url).searchParams.get('scope') || 'site';
-  return SCOPES.has(scope) ? scope : 'site';
-}
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
+const isAdmin = createAdminGuard({
+  jwtSecret: process.env.JWT_SECRET || "",
+  getToken: async () => (await cookies()).get("admin_token")?.value,
+});
 
 export async function GET(request) {
-  const { searchParams } = new URL(request.url);
-  const key = searchParams.get('key');
-  const scope = resolveScope(request);
-
-  const res = await laravel(key ? `/settings/${scope}/${encodeURIComponent(key)}` : `/settings/${scope}`);
-  if (!res.ok) return NextResponse.json(key ? null : [], { status: res.status || 503 });
-
-  if (key) {
-    return NextResponse.json({ key, value: res.data?.value ?? null });
-  }
-
-  const rows = Array.isArray(res.data) ? res.data : res.data?.data || [];
-  return NextResponse.json(rows);
+  const admin = await isAdmin();
+  const handler = createSettingsHandler(db);
+  return handler(request, { admin });
 }
 
 export async function PATCH(request) {
-  if (!(await isAdmin())) return unauthorized();
-  const scope = resolveScope(request);
-  const { key, value } = await request.json();
+  const admin = await isAdmin();
+  const handler = createSettingsHandler(db);
+  return handler(request, { admin });
+}
 
-  const res = await laravelAdmin(`/settings/${scope}`, { method: 'PATCH', body: { key, value } });
-  if (!res.ok) {
-    const message = res.data?.message || 'Failed to save setting';
-    return NextResponse.json({ error: message }, { status: res.status || 500 });
-  }
-  return NextResponse.json(res.data);
+export async function PUT(request) {
+  const admin = await isAdmin();
+  const handler = createSettingsHandler(db);
+  return handler(request, { admin });
+}
+
+export async function POST(request) {
+  const admin = await isAdmin();
+  const handler = createSettingsHandler(db);
+  return handler(request, { admin });
 }

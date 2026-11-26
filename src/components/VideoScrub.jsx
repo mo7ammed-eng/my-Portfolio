@@ -309,7 +309,7 @@ export default function VideoScrub() {
   if (!mounted) {
     // Return a static placeholder that matches the hero image for immediate LCP
     return (
-      <div className="fixed inset-0 z-0 bg-[#09090F]">
+      <div className="fixed inset-0 z-0 bg-[#080808]">
         <div 
           className="absolute inset-0 w-full h-full opacity-60"
           style={{
@@ -331,7 +331,7 @@ export default function VideoScrub() {
   // Phone: scroll-driven parallax swipe — image moves WITH finger in real time
   if (isMobile) {
     return (
-      <div className="fixed inset-0 z-0 overflow-hidden bg-[#09090F]">
+      <div className="fixed inset-0 z-0 overflow-hidden bg-[#080808]">
         {SECTION_IMAGES.map((sec, i) => (
           <div
             key={sec.src}
@@ -360,7 +360,7 @@ export default function VideoScrub() {
 
   // Desktop: Full scroll-scrubbing video experience
   return (
-    <div className="fixed inset-0 z-0 bg-[#09090F]">
+    <div className="fixed inset-0 z-0 bg-[#080808]">
       <video ref={fwdRef} src="/videos/optimized.mp4" poster="/photo/hero.webp"
         className={cls} style={{ ...sty, opacity: 1 }}
         muted playsInline preload="metadata"

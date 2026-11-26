@@ -17,7 +17,7 @@ const playfair = Playfair_Display({
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://mohammedwaleed.dev";
 
 export const viewport = {
-  themeColor: "#8B5CF6",
+  themeColor: "#FF6B1A",
 };
 
 export const metadata = {

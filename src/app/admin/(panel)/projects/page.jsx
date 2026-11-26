@@ -278,7 +278,7 @@ export default function ArchiveAdmin() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filtered.map((p) => (
-            <div key={p.id} className="group relative bg-[#15121F] border border-white/5 rounded-[2rem] overflow-hidden hover:border-white/10 hover:-translate-y-1 transition-all">
+            <div key={p.id} className="group relative bg-[#0A0A0A] border border-white/5 rounded-[2rem] overflow-hidden hover:border-white/10 hover:-translate-y-1 transition-all">
               <div className="aspect-video relative overflow-hidden bg-black/40">
                 {p.image_url ? (
                   <img src={p.image_url} alt={p.title} className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" />
@@ -287,7 +287,7 @@ export default function ArchiveAdmin() {
                     <FiImage size={40} />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#15121F] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent" />
 
                 <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                   <button onClick={() => openEdit(p)} className="p-2.5 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 text-white transition-colors">
@@ -344,8 +344,8 @@ export default function ArchiveAdmin() {
         <div className="fixed inset-0 z-[60] flex justify-end">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={closeForm} />
           <div ref={formRef}
-            className="relative w-full max-w-2xl bg-[#15121F] h-full shadow-2xl border-l border-white/10 overflow-y-auto">
-            <div className="sticky top-0 bg-[#15121F]/80 backdrop-blur-md z-10 px-8 py-6 border-b border-white/5 flex items-center justify-between">
+            className="relative w-full max-w-2xl bg-[#0A0A0A] h-full shadow-2xl border-l border-white/10 overflow-y-auto">
+            <div className="sticky top-0 bg-[#0A0A0A]/80 backdrop-blur-md z-10 px-8 py-6 border-b border-white/5 flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-black tracking-tight">{editing ? 'Edit Item' : 'Add to Archive'}</h2>
                 <p className="text-[9px] text-white/30 uppercase tracking-[0.3em] mt-1">Creative Archive</p>
@@ -407,7 +407,7 @@ export default function ArchiveAdmin() {
                           onChange={(e) => setForm({ ...form, category: e.target.value })}
                           className={inp + " cursor-pointer"}>
                           {CATEGORIES.map((c) => (
-                            <option key={c} value={c} className="bg-[#15121F]">{c}</option>
+                            <option key={c} value={c} className="bg-[#0A0A0A]">{c}</option>
                           ))}
                         </select>
                       </div>

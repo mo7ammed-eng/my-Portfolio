@@ -6,15 +6,19 @@
 }
 
 :root {
-  --orange: #8B5CF6; /* legacy alias — kept for compatibility */
-  --background: #09090F;
-  --surface: #15121F;
-  --surface-light: #211A30;
-  --primary: #8B5CF6;
-  --secondary: #A78BFA;
-  --accent: #E83252;
-  --text: #F5F3FF;
-  --muted: #A5A1B2;
+  --orange: #ff6b1a;
+  --background: #080808;
+  --surface: #060606;
+  --surface-light: #0a0a0a;
+  --admin-surface: #111111;
+  --admin-sidebar: #0d0d0d;
+  --primary: #ff6b1a;
+  --secondary: #ff8a3d;
+  --accent: #ff6b1a;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.55);
+  --ghost-stroke: rgba(255, 255, 255, 0.45);
+  --orange-stroke: #ff6b1a;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +34,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #09090F;
+  background: #080808;
   color: var(--text);
   font-family: var(--font-inter), "Inter", sans-serif;
   overflow-x: hidden;
@@ -90,23 +94,23 @@ html::-webkit-scrollbar { display: none; }
 /* ── Custom slim scrollbar for dropdowns & panels ─────────────── */
 .custom-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(139, 92, 246, 0.4) transparent;
+  scrollbar-color: rgba(255, 107, 26, 0.4) transparent;
 }
 .custom-scroll::-webkit-scrollbar { width: 4px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.35);
+  background: rgba(255, 107, 26, 0.35);
   border-radius: 99px;
 }
 .custom-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.65);
+  background: rgba(255, 107, 26, 0.65);
 }
 
 /* Admin panel scrollbar */
-.admin-cursor { scrollbar-width: thin; scrollbar-color: rgba(139, 92, 246,0.3) transparent; }
+.admin-cursor { scrollbar-width: thin; scrollbar-color: rgba(255, 107, 26,0.3) transparent; }
 .admin-cursor::-webkit-scrollbar { width: 4px; }
 .admin-cursor::-webkit-scrollbar-track { background: transparent; }
-.admin-cursor::-webkit-scrollbar-thumb { background: rgba(139, 92, 246,0.3); border-radius: 99px; }
+.admin-cursor::-webkit-scrollbar-thumb { background: rgba(255, 107, 26,0.3); border-radius: 99px; }
 
 /* ── Bottom blur fade — masks bottom edge of page ─────────────── */
 .bottom-blur {
@@ -256,7 +260,7 @@ html::-webkit-scrollbar { display: none; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #09090F;
+  background: #080808;
   padding: 6rem 1.5rem;
   text-align: center;
 }
@@ -269,8 +273,8 @@ html::-webkit-scrollbar { display: none; }
 }
 .nf-grid {
   background-image:
-    linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(255, 107, 26, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 26, 0.07) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(circle at 50% 45%, black 0%, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at 50% 45%, black 0%, transparent 72%);
@@ -278,12 +282,12 @@ html::-webkit-scrollbar { display: none; }
 }
 .nf-glow {
   background:
-    radial-gradient(circle at 50% 42%, rgba(139, 92, 246, 0.22), transparent 42%),
-    radial-gradient(circle at 68% 68%, rgba(232, 50, 82, 0.12), transparent 40%);
+    radial-gradient(circle at 50% 42%, rgba(255, 107, 26, 0.22), transparent 42%),
+    radial-gradient(circle at 68% 68%, rgba(255, 107, 26, 0.12), transparent 40%);
   animation: nf-pulse 7s ease-in-out infinite;
 }
 .nf-vignette {
-  background: radial-gradient(circle at 50% 45%, transparent 40%, #09090F 88%);
+  background: radial-gradient(circle at 50% 45%, transparent 40%, #080808 88%);
 }
 .nf-eyebrow {
   position: relative;
@@ -301,11 +305,11 @@ html::-webkit-scrollbar { display: none; }
   line-height: 0.82;
   letter-spacing: -0.04em;
   font-size: clamp(6rem, 26vw, 18rem);
-  background: linear-gradient(180deg, #F5F3FF 0%, #A78BFA 55%, rgba(139, 92, 246, 0.15) 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FF8A3D 55%, rgba(255, 107, 26, 0.15) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 24px 80px rgba(139, 92, 246, 0.28));
+  filter: drop-shadow(0 24px 80px rgba(255, 107, 26, 0.28));
   animation: nf-float 9s ease-in-out infinite;
 }
 .nf-code span {
@@ -320,7 +324,7 @@ html::-webkit-scrollbar { display: none; }
   font-size: clamp(1.6rem, 4vw, 2.6rem);
   font-weight: 900;
   letter-spacing: -0.03em;
-  color: #F5F3FF;
+  color: #FFFFFF;
 }
 .nf-copy {
   position: relative;
@@ -353,7 +357,7 @@ html::-webkit-scrollbar { display: none; }
 }
 .nf-btn-primary {
   background: var(--primary);
-  color: #09090F;
+  color: #080808;
   font-weight: 700;
 }
 .nf-btn-primary:hover {
@@ -365,8 +369,8 @@ html::-webkit-scrollbar { display: none; }
   color: rgba(245, 243, 255, 0.6);
 }
 .nf-btn-ghost:hover {
-  border-color: rgba(139, 92, 246, 0.6);
-  color: #F5F3FF;
+  border-color: rgba(255, 107, 26, 0.6);
+  color: #FFFFFF;
   transform: translateY(-2px);
 }
 .nf-coords {
@@ -430,9 +434,9 @@ html::-webkit-scrollbar { display: none; }
   background: rgba(37, 99, 235, 0.25);
 }
 
-.admin-light [class*="bg-[#09090F]"] { background-color: #F6F8FB !important; }
-.admin-light [class*="bg-[#15121F]"] { background-color: #FFFFFF !important; }
-.admin-light [class*="bg-[#211A30]"] { background-color: #F1F5F9 !important; }
+.admin-light [class*="bg-[#080808]"] { background-color: #F6F8FB !important; }
+.admin-light [class*="bg-[#0A0A0A]"] { background-color: #FFFFFF !important; }
+.admin-light [class*="bg-[#111111]"] { background-color: #F1F5F9 !important; }
 .admin-light [class*="bg-white/5"] { background-color: #F8FAFC !important; }
 .admin-light [class*="bg-white/[0.02]"] { background-color: #FBFDFF !important; }
 .admin-light [class*="bg-white/8"] { background-color: #F1F5F9 !important; }

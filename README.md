@@ -16,10 +16,7 @@ The public side presents Mohammed Waleed as a creative full-stack developer thro
 
 The private side provides an admin dashboard for managing GitHub connections, repository publishing, analytics, monitoring, security, and operations.
 
-The project is split into two applications:
-
-1. **Next.js 15 (App Router) frontend** — public portfolio, admin UI, and backend-for-frontend API routes.
-2. **Laravel 13 API** — source of truth for GitHub data, monitoring, security, logs, and repository state.
+The project is a single Next.js 15 application. The frontend and backend both run in Next.js Route Handlers, backed by MySQL.
 
 ---
 

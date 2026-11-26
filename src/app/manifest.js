@@ -5,8 +5,8 @@ export default function manifest() {
     description:      "Full Stack Developer building scalable web applications and RESTful APIs.",
     start_url:        "/",
     display:          "standalone",
-    background_color: "#09090F",
-    theme_color:      "#8B5CF6",
+    background_color: "#080808",
+    theme_color:      "#FF6B1A",
     lang:             "en",
     icons: [
       { src: "/photo/favicon.svg", sizes: "any", type: "image/svg+xml" },

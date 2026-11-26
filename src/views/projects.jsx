@@ -92,7 +92,7 @@ function ProjectShowcase({ items, startIdx, onClose }) {
   if (!current) return null;
 
   return (
-    <motion.div className="fixed inset-0 z-[100] bg-[#09090F] overflow-hidden select-none"
+    <motion.div className="fixed inset-0 z-[100] bg-[#080808] overflow-hidden select-none"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
 
       {/* Noise */}
@@ -125,8 +125,8 @@ function ProjectShowcase({ items, startIdx, onClose }) {
             ) : (
               <div className="w-full h-full bg-white/[0.03]" />
             )}
-            <div className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, transparent 55%, #09090F 100%)" }} />
-            <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, transparent 40%, #09090F 100%)" }} />
+            <div className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, transparent 55%, #080808 100%)" }} />
+            <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, transparent 40%, #080808 100%)" }} />
           </motion.div>
 
           {/* Details */}
@@ -141,7 +141,7 @@ function ProjectShowcase({ items, startIdx, onClose }) {
             </motion.div>
 
             <motion.span className="inline-block self-start px-3.5 py-1 rounded-full text-[8px] font-black uppercase tracking-[0.4em] mb-5 border"
-              style={{ background: "rgba(139, 92, 246,0.08)", borderColor: "rgba(139, 92, 246,0.15)", color: "#8B5CF6" }}
+              style={{ background: "rgba(255, 107, 26,0.08)", borderColor: "rgba(255, 107, 26,0.15)", color: "#FF6B1A" }}
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
               {current.category}
             </motion.span>
@@ -202,7 +202,7 @@ function ProjectShowcase({ items, startIdx, onClose }) {
           {items.map((_, i) => (
             <button key={i} onClick={() => go(i)} title={items[i]?.text} className="flex items-center justify-center">
               <motion.div className="rounded-full"
-                animate={{ width: i === idx ? 6 : 4, height: i === idx ? 18 : 4, backgroundColor: i === idx ? "#8B5CF6" : "rgba(255,255,255,0.12)" }}
+                animate={{ width: i === idx ? 6 : 4, height: i === idx ? 18 : 4, backgroundColor: i === idx ? "#FF6B1A" : "rgba(255,255,255,0.12)" }}
                 transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }} />
             </button>
           ))}
@@ -347,7 +347,7 @@ export default function ProjectsPage() {
         </div>
 
         {/* Top fade */}
-        <div className="absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-[#09090F] via-[#09090F]/70 to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-[#080808] via-[#080808]/70 to-transparent pointer-events-none z-10" />
 
         {/* Heading — desktop only */}
         <div className="hidden md:block absolute top-0 left-0 px-6 md:px-20 pt-24 md:pt-28 pointer-events-none z-20">

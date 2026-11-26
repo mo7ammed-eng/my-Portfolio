@@ -68,7 +68,7 @@ export default function AnalyticsAdmin() {
           <h1 className="text-white text-2xl font-bold mb-1">Analytics</h1>
           <p className="text-white/30 text-sm">Traffic, searches, and click-through data.</p>
         </div>
-        <div className="flex items-center gap-3 bg-[#15121F] border border-white/5 rounded-full px-4 py-2">
+        <div className="flex items-center gap-3 bg-[#0A0A0A] border border-white/5 rounded-full px-4 py-2">
           <div className="relative flex items-center justify-center w-3 h-3">
             <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
@@ -82,12 +82,12 @@ export default function AnalyticsAdmin() {
       {/* Stats row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {[
-          { label: 'Total Visits',   val: stats.totalVisits,           color: '#8B5CF6' },
+          { label: 'Total Visits',   val: stats.totalVisits,           color: '#FF6B1A' },
           { label: "Today's Visits", val: stats.todayVisits,           color: '#38bdf8' },
           { label: 'Link Clicks',    val: stats.totalClicks,           color: '#a78bfa' },
           { label: 'Search Terms',   val: stats.topSearches?.length ?? 0, color: '#34d399' },
         ].map(({ label, val, color }) => (
-          <div key={label} className="bg-[#15121F] border border-white/5 rounded-2xl p-5">
+          <div key={label} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5">
             <p className="text-white/35 text-xs mb-3">{label}</p>
             <p className="text-3xl font-bold" style={{ color }}>{(val ?? 0).toLocaleString()}</p>
           </div>
@@ -95,7 +95,7 @@ export default function AnalyticsAdmin() {
       </div>
 
       {/* 7-day bar chart */}
-      <div className="bg-[#15121F] border border-white/5 rounded-2xl p-6 mb-6">
+      <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 mb-6">
         <h2 className="text-white/70 text-sm font-medium mb-6">Daily Visits — Last 7 Days</h2>
         <div className="flex items-end gap-2 h-36">
           {stats.visitsPerDay?.length ? stats.visitsPerDay.map((v, i) => (
@@ -115,7 +115,7 @@ export default function AnalyticsAdmin() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         {/* Most searched words */}
-        <div className="bg-[#15121F] border border-white/5 rounded-2xl p-6">
+        <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6">
           <h2 className="text-white/70 text-sm font-medium mb-5">Most Searched Words</h2>
           <div className="space-y-4">
             {stats.topSearches?.length ? stats.topSearches.map((s, i) => (
@@ -139,7 +139,7 @@ export default function AnalyticsAdmin() {
         </div>
 
         {/* Ad / CTA clicks */}
-        <div className="bg-[#15121F] border border-white/5 rounded-2xl p-6">
+        <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6">
           <h2 className="text-white/70 text-sm font-medium mb-5">Ad / CTA Clicks</h2>
           <div className="space-y-4">
             {stats.clicksByLabel?.length ? stats.clicksByLabel.map((c, i) => {
@@ -168,7 +168,7 @@ export default function AnalyticsAdmin() {
       </div>
 
       {/* Visits by page */}
-      <div className="bg-[#15121F] border border-white/5 rounded-2xl p-6 mb-6">
+      <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 mb-6">
         <h2 className="text-white/70 text-sm font-medium mb-5">Visits by Page</h2>
         <div className="space-y-3">
           {stats.visitsByPage?.length ? stats.visitsByPage.map((v, i) => {
@@ -187,7 +187,7 @@ export default function AnalyticsAdmin() {
       </div>
 
       {/* Recent visits table */}
-      <div className="bg-[#15121F] border border-white/5 rounded-2xl p-6">
+      <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6">
         <h2 className="text-white/70 text-sm font-medium mb-4">Recent Visits (last 50)</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

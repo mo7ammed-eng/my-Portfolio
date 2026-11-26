@@ -1,48 +1,27 @@
-import { NextResponse } from 'next/server';
-import { laravelAdmin, isAdmin, unauthorized, collection } from '@/lib/laravel';
+import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+import { createContentHandler } from "@/lib/server/content-service";
+import { createAdminGuard } from "@/lib/server/admin-guard";
+import { createDbPool } from "@/lib/server/db";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-const RESOURCES = new Set([
-  'hero',
-  'about',
-  'skill-categories',
-  'skills',
-  'experiences',
-  'services',
-  'testimonials',
-  'blog',
-  'social-links',
-]);
-
-function pathFor(resource, id) {
-  return `/admin/${resource}${id ? `/${id}` : ''}`;
-}
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
+const isAdmin = createAdminGuard({
+  jwtSecret: process.env.JWT_SECRET || "",
+  getToken: async () => (await cookies()).get("admin_token")?.value,
+});
 
 export async function GET(request, { params }) {
-  if (!(await isAdmin())) return unauthorized();
+  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { resource } = await params;
-  if (!RESOURCES.has(resource)) {
-    return NextResponse.json({ error: 'Unknown resource' }, { status: 404 });
-  }
-
-  const res = await laravelAdmin(`${pathFor(resource)}?all=1`);
-  if (!res.ok) return NextResponse.json([], { status: res.status || 503 });
-  return NextResponse.json(collection(res.data));
+  const handler = createContentHandler(db);
+  return handler(request, { resource, admin: true, all: true });
 }
 
 export async function POST(request, { params }) {
-  if (!(await isAdmin())) return unauthorized();
+  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { resource } = await params;
-  if (!RESOURCES.has(resource)) {
-    return NextResponse.json({ error: 'Unknown resource' }, { status: 404 });
-  }
-
-  const body = await request.json();
-  const res = await laravelAdmin(pathFor(resource), { method: 'POST', body });
-  if (!res.ok) {
-    const message = res.data?.message || 'Failed to create item';
-    return NextResponse.json({ error: message, errors: res.data?.errors }, { status: res.status || 500 });
-  }
-  return NextResponse.json(res.data?.data ?? res.data, { status: 201 });
+  const handler = createContentHandler(db);
+  return handler(request, { resource, admin: true });
 }

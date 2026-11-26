@@ -31,7 +31,7 @@ export function Badge({ tone = 'slate', children }) {
     green: 'bg-[#ECFDF5] text-[#059669] border-[#D1FAE5]',
     amber: 'bg-[#FFFBEB] text-[#D97706] border-[#FEF3C7]',
     red: 'bg-[#FEF2F2] text-[#DC2626] border-[#FEE2E2]',
-    violet: 'bg-[#F5F3FF] text-[#7C3AED] border-[#EDE9FE]',
+    violet: 'bg-[#FFFFFF] text-[#FF6B1A] border-[#EDE9FE]',
   };
   return (
     <span
@@ -146,7 +146,7 @@ export function StatCard({ label, value, hint, tone = 'blue', icon }) {
     green: 'bg-[#ECFDF5] text-[#059669]',
     amber: 'bg-[#FFFBEB] text-[#D97706]',
     red: 'bg-[#FEF2F2] text-[#DC2626]',
-    violet: 'bg-[#F5F3FF] text-[#7C3AED]',
+    violet: 'bg-[#FFFFFF] text-[#FF6B1A]',
     slate: 'bg-[#F1F5F9] text-[#475569]',
   };
   return (
@@ -201,7 +201,7 @@ export function ProgressRow({ label, value, max, tone = 'blue' }) {
     green: 'bg-[#059669]',
     amber: 'bg-[#D97706]',
     red: 'bg-[#DC2626]',
-    violet: 'bg-[#7C3AED]',
+    violet: 'bg-[#FF6B1A]',
   };
   return (
     <div>

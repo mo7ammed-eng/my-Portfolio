@@ -1,15 +1,15 @@
-import { NextResponse } from 'next/server';
-import { laravel } from '@/lib/laravel';
+import { NextResponse } from "next/server";
 
-export async function POST(request) {
-  const token = request.cookies.get('laravel_token')?.value;
+export const dynamic = "force-dynamic";
 
-  if (token) {
-    await laravel('/auth/logout', { method: 'POST', token });
-  }
-
-  const res = NextResponse.json({ success: true });
-  res.cookies.delete('admin_token');
-  res.cookies.delete('laravel_token');
-  return res;
+export async function POST() {
+  const response = NextResponse.json({ success: true });
+  response.cookies.set("admin_token", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+  return response;
 }

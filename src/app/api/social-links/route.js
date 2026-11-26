@@ -1,10 +1,11 @@
-import { NextResponse } from "next/server";
-import { laravel, collection } from "@/lib/laravel";
+import { createContentHandler } from "@/lib/server/content-service";
+import { createDbPool } from "@/lib/server/db";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
-  const res = await laravel("/social-links");
-  if (!res.ok) return NextResponse.json([], { status: res.status || 503 });
-  return NextResponse.json(collection(res.data));
+const db = process.env.DATABASE_URL ? createDbPool(process.env.DATABASE_URL) : null;
+
+export async function GET(request) {
+  const handler = createContentHandler(db);
+  return handler(request, { resource: "social-links" });
 }

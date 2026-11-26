@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { CONTENT_TYPES, CONTENT_ORDER, defaultsFor } from '@/components/admin/contentConfig';
 
 const inputClass =
-  'w-full bg-[#09090F] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:border-[var(--primary)] focus:outline-none transition-colors';
+  'w-full bg-[#080808] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:border-[var(--primary)] focus:outline-none transition-colors';
 const labelClass = 'text-[10px] text-white/40 tracking-[0.25em] uppercase mb-1.5 block';
 
 function toForm(type, item) {
@@ -244,7 +244,7 @@ export default function ContentAdmin() {
       ) : (
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-6 items-start">
           {!config.single && (
-            <div className="bg-[#15121F] border border-white/5 rounded-2xl p-4">
+            <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-4">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="text-white font-bold text-sm">{config.label}</h2>
                 <button onClick={openNew} className="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-black text-xs font-bold">+ New</button>
@@ -267,7 +267,7 @@ export default function ContentAdmin() {
           )}
 
           {showEditor && (
-            <form onSubmit={save} className="bg-[#15121F] border border-white/5 rounded-2xl p-5">
+            <form onSubmit={save} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5">
               <h2 className="text-white font-bold text-sm mb-4">
                 {config.single ? `Edit ${config.label}` : editing?.id ? `Edit #${editing.id}` : `New ${config.label} Item`}
               </h2>

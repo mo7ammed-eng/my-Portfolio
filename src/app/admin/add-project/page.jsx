@@ -155,7 +155,7 @@ export default function AddProjectPage() {
   const labelClass = "text-[10px] text-white/40 tracking-[0.3em] uppercase mb-2 block font-medium";
 
   return (
-    <div className="admin-cursor min-h-screen bg-[#09090F] text-white font-sans pb-20">
+    <div className="admin-cursor min-h-screen bg-[#080808] text-white font-sans pb-20">
       <AdminNav />
 
       <main className="max-w-7xl mx-auto px-6 pt-32 admin-main">
@@ -493,7 +493,7 @@ export default function AddProjectPage() {
                 className={`w-full py-6 rounded-3xl font-black text-sm uppercase tracking-[0.4em] transition-all duration-500 shadow-2xl flex items-center justify-center gap-4 ${
                   submitted 
                     ? "bg-green-500 text-white" 
-                    : "bg-[var(--primary)] text-black hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_20px_40px_rgba(139, 92, 246,0.3)]"
+                    : "bg-[var(--primary)] text-black hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_20px_40px_rgba(255, 107, 26,0.3)]"
                 } disabled:opacity-70 disabled:cursor-not-allowed`}
               >
                 {isSubmitting ? (

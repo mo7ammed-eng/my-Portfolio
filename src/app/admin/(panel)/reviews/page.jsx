@@ -79,7 +79,7 @@ export default function ReviewsAdmin() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-[#15121F] border border-white/5 rounded-2xl p-6 mb-8">
+        <form onSubmit={handleSubmit} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 mb-8">
           <h2 className="text-white font-semibold mb-5">New Review</h2>
           <div className="grid grid-cols-2 gap-4 mb-4">
             <input required placeholder="Author name *" {...field('author')} />
@@ -91,7 +91,7 @@ export default function ReviewsAdmin() {
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[var(--primary)]/50 transition-colors"
             >
               {[5, 4, 3, 2, 1].map((n) => (
-                <option key={n} value={n} style={{ background: '#15121F' }}>{n} ★</option>
+                <option key={n} value={n} style={{ background: '#0A0A0A' }}>{n} ★</option>
               ))}
             </select>
           </div>
@@ -120,7 +120,7 @@ export default function ReviewsAdmin() {
       ) : (
         <div className="space-y-4">
           {reviews.map((r) => (
-            <div key={r._id} className="bg-[#15121F] border border-white/5 rounded-2xl p-6">
+            <div key={r._id} className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6">
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div className="flex items-center gap-3">
                   {r.avatar && (

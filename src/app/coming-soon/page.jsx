@@ -50,7 +50,7 @@ export default function ComingSoonPage() {
   };
 
   return (
-    <div className="relative w-full min-h-screen overflow-hidden bg-[#09090F]">
+    <div className="relative w-full min-h-screen overflow-hidden bg-[#080808]">
 
       {/* Dither background */}
       <div className="absolute inset-0 z-0">
@@ -67,7 +67,7 @@ export default function ComingSoonPage() {
       </div>
 
       {/* Overlay */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#09090F]/95 via-[#09090F]/55 to-[#09090F]/25" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#080808]/95 via-[#080808]/55 to-[#080808]/25" />
 
       {/* Content */}
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center">

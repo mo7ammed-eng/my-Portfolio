@@ -100,7 +100,7 @@ export default function InquiriesAdmin() {
       {/* Compose Modal */}
       {composeTo !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="bg-[#15121F] border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-2xl relative">
+          <div className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-2xl relative">
             <button 
               onClick={() => setComposeTo(null)}
               className="absolute top-4 right-4 text-white/40 hover:text-white"
@@ -168,7 +168,7 @@ export default function InquiriesAdmin() {
       ) : (
         <div className="space-y-4">
           {inquiries.map((inq) => (
-            <div key={inq.id} className={`bg-[#15121F] border ${inq.read ? 'border-white/5 opacity-60' : 'border-[var(--primary)]/30'} rounded-2xl p-6 transition-all`}>
+            <div key={inq.id} className={`bg-[#0A0A0A] border ${inq.read ? 'border-white/5 opacity-60' : 'border-[var(--primary)]/30'} rounded-2xl p-6 transition-all`}>
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div>
                   <p className="text-white font-medium text-sm">{inq.name}</p>
